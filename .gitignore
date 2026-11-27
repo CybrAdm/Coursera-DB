@@ -1,0 +1,22 @@
+# Maven build files
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+
+# NetBeans & IDEs
+nbproject/
+build/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local DB credentials (اختياري لو هتستخدم ملف .example)
+src/main/resources/hibernate.cfg.xml
