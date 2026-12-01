@@ -1,5 +1,9 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.io.Serializable;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "module")
@@ -7,12 +11,13 @@ public class Module implements Serializable {
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "course_id")
+    @JoinColumn(name = "course_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     @Id
-    @Column(name = "module_no")
-    private int module_no;
+    @Column(name = "module_no", nullable = false)
+    private int moduleNo;
 
     @Column(name = "title", nullable = false, length = 150)
     private String title;
@@ -22,9 +27,18 @@ public class Module implements Serializable {
     public Course getCourse() { return course; }
     public void setCourse(Course course) { this.course = course; }
 
-    public int getModule_no() { return module_no; }
-    public void setModule_no(int module_no) { this.module_no = module_no; }
+    public int getModuleNo() { return moduleNo; }
+    public void setModuleNo(int moduleNo) { this.moduleNo = moduleNo; }
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
+
+    public static Module insertModule(EntityManager em, Course course, int moduleNo, String title) {
+        Module module = new Module();
+        module.setCourse(course);
+        module.setModuleNo(moduleNo);
+        module.setTitle(title);
+        em.persist(module);
+        return module;
+    }
 }

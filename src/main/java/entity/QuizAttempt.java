@@ -1,7 +1,11 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "quiz_attempt")
@@ -9,19 +13,21 @@ public class QuizAttempt implements Serializable {
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "learner_id")
+    @JoinColumn(name = "learner_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "quiz_id")
+    @JoinColumn(name = "quiz_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Quiz quiz;
 
     @Column(name = "score", nullable = false, precision = 5, scale = 2)
     private BigDecimal score;
 
     @Column(name = "attempt_date", nullable = false)
-    private LocalDate attempt_date;
+    private LocalDate attemptDate;
 
     public QuizAttempt() {}
 
@@ -34,6 +40,16 @@ public class QuizAttempt implements Serializable {
     public BigDecimal getScore() { return score; }
     public void setScore(BigDecimal score) { this.score = score; }
 
-    public LocalDate getAttempt_date() { return attempt_date; }
-    public void setAttempt_date(LocalDate attempt_date) { this.attempt_date = attempt_date; }
+    public LocalDate getAttemptDate() { return attemptDate; }
+    public void setAttemptDate(LocalDate attemptDate) { this.attemptDate = attemptDate; }
+
+    public static void insertQuizAttempt(EntityManager em, Learner learner, Quiz quiz,
+                                         BigDecimal score, LocalDate attemptDate) {
+        QuizAttempt attempt = new QuizAttempt();
+        attempt.setLearner(learner);
+        attempt.setQuiz(quiz);
+        attempt.setScore(score);
+        attempt.setAttemptDate(attemptDate);
+        em.persist(attempt);
+    }
 }

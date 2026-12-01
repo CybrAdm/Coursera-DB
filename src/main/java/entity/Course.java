@@ -1,13 +1,19 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "course")
 public class Course {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "course_id")
-    private int course_id;
+    private int courseId;
 
     @Column(name = "title", nullable = false, length = 150)
     private String title;
@@ -16,6 +22,7 @@ public class Course {
     private String level;
 
     @Column(name = "price", nullable = false, precision = 8, scale = 2)
+    @Check(constraints = "price >= 0")
     private BigDecimal price;
 
     @Column(name = "language", length = 50)
@@ -23,16 +30,18 @@ public class Course {
 
     @ManyToOne
     @JoinColumn(name = "university_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private University university;
 
     @ManyToOne
     @JoinColumn(name = "category_id")
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Category category;
 
     public Course() {}
 
-    public int getCourse_id() { return course_id; }
-    public void setCourse_id(int course_id) { this.course_id = course_id; }
+    public int getCourseId() { return courseId; }
+    public void setCourseId(int courseId) { this.courseId = courseId; }
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
@@ -51,4 +60,17 @@ public class Course {
 
     public Category getCategory() { return category; }
     public void setCategory(Category category) { this.category = category; }
+
+    public static Course insertCourse(EntityManager em, String title, String level, BigDecimal price,
+                                      String language, University university, Category category) {
+        Course course = new Course();
+        course.setTitle(title);
+        course.setLevel(level);
+        course.setPrice(price);
+        course.setLanguage(language);
+        course.setUniversity(university);
+        course.setCategory(category);
+        em.persist(course);
+        return course;
+    }
 }

@@ -1,5 +1,10 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.io.Serializable;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "lesson")
@@ -8,14 +13,15 @@ public class Lesson implements Serializable {
     @Id
     @ManyToOne
     @JoinColumns({
-        @JoinColumn(name = "course_id", referencedColumnName = "course_id"),
-        @JoinColumn(name = "module_no", referencedColumnName = "module_no")
+        @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
+        @JoinColumn(name = "module_no", referencedColumnName = "module_no", nullable = false)
     })
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Module module;
 
     @Id
-    @Column(name = "lesson_no")
-    private int lesson_no;
+    @Column(name = "lesson_no", nullable = false)
+    private int lessonNo;
 
     @Column(name = "title", nullable = false, length = 150)
     private String title;
@@ -24,6 +30,7 @@ public class Lesson implements Serializable {
     private String type;
 
     @Column(name = "duration")
+    @Check(constraints = "duration >= 0")
     private Integer duration;
 
     public Lesson() {}
@@ -31,8 +38,8 @@ public class Lesson implements Serializable {
     public Module getModule() { return module; }
     public void setModule(Module module) { this.module = module; }
 
-    public int getLesson_no() { return lesson_no; }
-    public void setLesson_no(int lesson_no) { this.lesson_no = lesson_no; }
+    public int getLessonNo() { return lessonNo; }
+    public void setLessonNo(int lessonNo) { this.lessonNo = lessonNo; }
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
@@ -42,4 +49,16 @@ public class Lesson implements Serializable {
 
     public Integer getDuration() { return duration; }
     public void setDuration(Integer duration) { this.duration = duration; }
+
+    public static Lesson insertLesson(EntityManager em, Module module, int lessonNo, String title,
+                                      String type, Integer duration) {
+        Lesson lesson = new Lesson();
+        lesson.setModule(module);
+        lesson.setLessonNo(lessonNo);
+        lesson.setTitle(title);
+        lesson.setType(type);
+        lesson.setDuration(duration);
+        em.persist(lesson);
+        return lesson;
+    }
 }

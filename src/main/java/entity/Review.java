@@ -1,15 +1,22 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "review")
 public class Review {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "review_id")
-    private int review_id;
+    private int reviewId;
 
     @Column(name = "rating", nullable = false)
+    @Check(constraints = "rating >= 1 AND rating <= 5")
     private int rating;
 
     @Column(name = "comment", length = 500)
@@ -20,16 +27,18 @@ public class Review {
 
     @ManyToOne
     @JoinColumn(name = "learner_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
     @ManyToOne
     @JoinColumn(name = "course_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     public Review() {}
 
-    public int getReview_id() { return review_id; }
-    public void setReview_id(int review_id) { this.review_id = review_id; }
+    public int getReviewId() { return reviewId; }
+    public void setReviewId(int reviewId) { this.reviewId = reviewId; }
 
     public int getRating() { return rating; }
     public void setRating(int rating) { this.rating = rating; }
@@ -45,4 +54,15 @@ public class Review {
 
     public Course getCourse() { return course; }
     public void setCourse(Course course) { this.course = course; }
+
+    public static void insertReview(EntityManager em, int rating, String comment, LocalDate date,
+                                    Learner learner, Course course) {
+        Review review = new Review();
+        review.setRating(rating);
+        review.setComment(comment);
+        review.setDate(date);
+        review.setLearner(learner);
+        review.setCourse(course);
+        em.persist(review);
+    }
 }

@@ -1,5 +1,9 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.io.Serializable;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "course_instructor")
@@ -7,12 +11,14 @@ public class CourseInstructor implements Serializable {
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "course_id")
+    @JoinColumn(name = "course_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "instructor_id")
+    @JoinColumn(name = "instructor_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Instructor instructor;
 
     @Column(name = "role", length = 50)
@@ -28,4 +34,12 @@ public class CourseInstructor implements Serializable {
 
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
+
+    public static void insertCourseInstructor(EntityManager em, Course course, Instructor instructor, String role) {
+        CourseInstructor courseInstructor = new CourseInstructor();
+        courseInstructor.setCourse(course);
+        courseInstructor.setInstructor(instructor);
+        courseInstructor.setRole(role);
+        em.persist(courseInstructor);
+    }
 }

@@ -1,27 +1,41 @@
+package entity;
+
 import jakarta.persistence.*;
-import java.io.Serializable;
 import java.math.BigDecimal;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "instructor")
-public class Instructor implements Serializable {
+public class Instructor {
 
     @Id
+    @Column(name = "user_id")
+    private int userId;
+
     @OneToOne
+    @MapsId
     @JoinColumn(name = "user_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 
     @Column(name = "bio", length = 500)
     private String bio;
 
     @Column(name = "rating", precision = 3, scale = 2)
+    @Check(constraints = "rating >= 0 AND rating <= 5")
     private BigDecimal rating;
 
     @ManyToOne
     @JoinColumn(name = "university_id")
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private University university;
 
     public Instructor() {}
+
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
@@ -34,4 +48,14 @@ public class Instructor implements Serializable {
 
     public University getUniversity() { return university; }
     public void setUniversity(University university) { this.university = university; }
+
+    public static Instructor insertInstructor(EntityManager em, User user, String bio, BigDecimal rating, University university) {
+        Instructor instructor = new Instructor();
+        instructor.setUser(user);
+        instructor.setBio(bio);
+        instructor.setRating(rating);
+        instructor.setUniversity(university);
+        em.persist(instructor);
+        return instructor;
+    }
 }

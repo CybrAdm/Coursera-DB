@@ -1,3 +1,5 @@
+package entity;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -5,8 +7,9 @@ import jakarta.persistence.*;
 public class User {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
-    private int user_id;
+    private int userId;
 
     @Column(name = "fname", nullable = false, length = 50)
     private String fname;
@@ -19,8 +22,8 @@ public class User {
 
     public User() {}
 
-    public int getUser_id() { return user_id; }
-    public void setUser_id(int user_id) { this.user_id = user_id; }
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
 
     public String getFname() { return fname; }
     public void setFname(String fname) { this.fname = fname; }
@@ -30,4 +33,13 @@ public class User {
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+
+    public static User insertUser(EntityManager em, String fname, String lname, String email) {
+        User user = new User();
+        user.setFname(fname);
+        user.setLname(lname);
+        user.setEmail(email);
+        em.persist(user);
+        return user;
+    }
 }

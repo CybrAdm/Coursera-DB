@@ -1,16 +1,23 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "payment")
 public class Payment {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "payment_id")
-    private int payment_id;
+    private int paymentId;
 
     @Column(name = "amount", nullable = false, precision = 8, scale = 2)
+    @Check(constraints = "amount >= 0")
     private BigDecimal amount;
 
     @Column(name = "method", nullable = false, length = 50)
@@ -24,20 +31,23 @@ public class Payment {
 
     @ManyToOne
     @JoinColumn(name = "learner_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
     @ManyToOne
     @JoinColumn(name = "course_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     @ManyToOne
     @JoinColumn(name = "coupon_id")
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Coupon coupon;
 
     public Payment() {}
 
-    public int getPayment_id() { return payment_id; }
-    public void setPayment_id(int payment_id) { this.payment_id = payment_id; }
+    public int getPaymentId() { return paymentId; }
+    public void setPaymentId(int paymentId) { this.paymentId = paymentId; }
 
     public BigDecimal getAmount() { return amount; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
@@ -59,4 +69,17 @@ public class Payment {
 
     public Coupon getCoupon() { return coupon; }
     public void setCoupon(Coupon coupon) { this.coupon = coupon; }
+
+    public static void insertPayment(EntityManager em, BigDecimal amount, String method, LocalDate date,
+                                     String status, Learner learner, Course course, Coupon coupon) {
+        Payment payment = new Payment();
+        payment.setAmount(amount);
+        payment.setMethod(method);
+        payment.setDate(date);
+        payment.setStatus(status);
+        payment.setLearner(learner);
+        payment.setCourse(course);
+        payment.setCoupon(coupon);
+        em.persist(payment);
+    }
 }

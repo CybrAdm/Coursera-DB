@@ -1,3 +1,5 @@
+package entity;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -5,8 +7,9 @@ import jakarta.persistence.*;
 public class University {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "university_id")
-    private int university_id;
+    private int universityId;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
@@ -19,8 +22,8 @@ public class University {
 
     public University() {}
 
-    public int getUniversity_id() { return university_id; }
-    public void setUniversity_id(int university_id) { this.university_id = university_id; }
+    public int getUniversityId() { return universityId; }
+    public void setUniversityId(int universityId) { this.universityId = universityId; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -30,4 +33,13 @@ public class University {
 
     public String getWebsite() { return website; }
     public void setWebsite(String website) { this.website = website; }
+
+    public static University insertUniversity(EntityManager em, String name, String country, String website) {
+        University university = new University();
+        university.setName(name);
+        university.setCountry(country);
+        university.setWebsite(website);
+        em.persist(university);
+        return university;
+    }
 }

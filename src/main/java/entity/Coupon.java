@@ -1,35 +1,49 @@
+package entity;
+
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.hibernate.annotations.Check;
 
 @Entity
 @Table(name = "coupon")
 public class Coupon {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "coupon_id")
-    private int coupon_id;
+    private int couponId;
 
     @Column(name = "code", nullable = false, unique = true, length = 50)
     private String code;
 
     @Column(name = "discount_percent", nullable = false, precision = 5, scale = 2)
-    private BigDecimal discount_percent;
+    @Check(constraints = "discount_percent > 0 AND discount_percent <= 100")
+    private BigDecimal discountPercent;
 
     @Column(name = "expiry_date", nullable = false)
-    private LocalDate expiry_date;
+    private LocalDate expiryDate;
 
     public Coupon() {}
 
-    public int getCoupon_id() { return coupon_id; }
-    public void setCoupon_id(int coupon_id) { this.coupon_id = coupon_id; }
+    public int getCouponId() { return couponId; }
+    public void setCouponId(int couponId) { this.couponId = couponId; }
 
     public String getCode() { return code; }
     public void setCode(String code) { this.code = code; }
 
-    public BigDecimal getDiscount_percent() { return discount_percent; }
-    public void setDiscount_percent(BigDecimal discount_percent) { this.discount_percent = discount_percent; }
+    public BigDecimal getDiscountPercent() { return discountPercent; }
+    public void setDiscountPercent(BigDecimal discountPercent) { this.discountPercent = discountPercent; }
 
-    public LocalDate getExpiry_date() { return expiry_date; }
-    public void setExpiry_date(LocalDate expiry_date) { this.expiry_date = expiry_date; }
+    public LocalDate getExpiryDate() { return expiryDate; }
+    public void setExpiryDate(LocalDate expiryDate) { this.expiryDate = expiryDate; }
+
+    public static Coupon insertCoupon(EntityManager em, String code, BigDecimal discountPercent, LocalDate expiryDate) {
+        Coupon coupon = new Coupon();
+        coupon.setCode(code);
+        coupon.setDiscountPercent(discountPercent);
+        coupon.setExpiryDate(expiryDate);
+        em.persist(coupon);
+        return coupon;
+    }
 }
