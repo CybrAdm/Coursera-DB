@@ -13,13 +13,13 @@ import org.hibernate.annotations.OnDeleteAction;
 public class Enrollment implements Serializable {
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
@@ -31,10 +31,12 @@ public class Enrollment implements Serializable {
     @Check(constraints = "progress >= 0 AND progress <= 100")
     private BigDecimal progress;
 
-    @Column(name = "status", length = 50)
+    @Column(name = "status", nullable = false, length = 50)
+    @Check(constraints = "status IN ('Active', 'Completed', 'Dropped')")
     private String status;
 
     @Column(name = "grade", precision = 5, scale = 2)
+    @Check(constraints = "grade >= 0 AND grade <= 100")
     private BigDecimal grade;
 
     public Enrollment() {}
@@ -57,8 +59,8 @@ public class Enrollment implements Serializable {
     public BigDecimal getGrade() { return grade; }
     public void setGrade(BigDecimal grade) { this.grade = grade; }
 
-    public static void insertEnrollment(EntityManager em, Learner learner, Course course, LocalDate enrollDate,
-                                        BigDecimal progress, String status, BigDecimal grade) {
+    public static Enrollment insertEnrollment(EntityManager em, Learner learner, Course course, LocalDate enrollDate,
+                                              BigDecimal progress, String status, BigDecimal grade) {
         Enrollment enrollment = new Enrollment();
         enrollment.setLearner(learner);
         enrollment.setCourse(course);
@@ -67,5 +69,6 @@ public class Enrollment implements Serializable {
         enrollment.setStatus(status);
         enrollment.setGrade(grade);
         em.persist(enrollment);
+        return enrollment;
     }
 }

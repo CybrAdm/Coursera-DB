@@ -34,11 +34,11 @@ SELECT
     c.title AS course_title,
     c.level,
     c.price,
-    e_stats.total_enrollments,
+    COALESCE(e_stats.total_enrollments, 0) AS total_enrollments,
     ROUND(e_stats.avg_progress, 2) AS avg_progress,
-    r_stats.total_reviews,
+    COALESCE(r_stats.total_reviews, 0) AS total_reviews,
     ROUND(r_stats.avg_rating, 2) AS avg_rating,
-    p_stats.total_revenue
+    COALESCE(p_stats.total_revenue, 0.00) AS total_revenue
 FROM course c
 LEFT JOIN (
     SELECT
@@ -124,19 +124,13 @@ BEGIN
 
     UPDATE enrollment
     SET progress = p_new_progress,
-        status = v_new_status
+        status = v_new_status,
+        grade = COALESCE(p_grade, grade)
     WHERE learner_id = p_learner_id
       AND course_id = p_course_id;
 
     IF NOT FOUND THEN
         RAISE EXCEPTION 'Enrollment not found for learner_id=% and course_id=%', p_learner_id, p_course_id;
-    END IF;
-
-    IF p_grade IS NOT NULL THEN
-        UPDATE enrollment
-        SET grade = p_grade
-        WHERE learner_id = p_learner_id
-          AND course_id = p_course_id;
     END IF;
 END;
 $$;

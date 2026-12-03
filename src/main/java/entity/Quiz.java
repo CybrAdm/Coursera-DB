@@ -2,6 +2,7 @@ package entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import org.hibernate.annotations.Check;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -12,9 +13,9 @@ public class Quiz {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "quiz_id")
-    private int quizId;
+    private Integer quizId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
         @JoinColumn(name = "module_no", referencedColumnName = "module_no", nullable = false)
@@ -26,12 +27,13 @@ public class Quiz {
     private String title;
 
     @Column(name = "pass_score", nullable = false, precision = 5, scale = 2)
+    @Check(constraints = "pass_score >= 0 AND pass_score <= 100")
     private BigDecimal passScore;
 
     public Quiz() {}
 
-    public int getQuizId() { return quizId; }
-    public void setQuizId(int quizId) { this.quizId = quizId; }
+    public Integer getQuizId() { return quizId; }
+    public void setQuizId(Integer quizId) { this.quizId = quizId; }
 
     public Module getModule() { return module; }
     public void setModule(Module module) { this.module = module; }

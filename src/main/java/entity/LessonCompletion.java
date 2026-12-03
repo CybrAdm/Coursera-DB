@@ -11,13 +11,13 @@ import org.hibernate.annotations.OnDeleteAction;
 public class LessonCompletion implements Serializable {
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
         @JoinColumn(name = "module_no", referencedColumnName = "module_no", nullable = false),
@@ -40,11 +40,12 @@ public class LessonCompletion implements Serializable {
     public LocalDate getCompletionDate() { return completionDate; }
     public void setCompletionDate(LocalDate completionDate) { this.completionDate = completionDate; }
 
-    public static void insertLessonCompletion(EntityManager em, Learner learner, Lesson lesson, LocalDate completionDate) {
+    public static LessonCompletion insertLessonCompletion(EntityManager em, Learner learner, Lesson lesson, LocalDate completionDate) {
         LessonCompletion completion = new LessonCompletion();
         completion.setLearner(learner);
         completion.setLesson(lesson);
         completion.setCompletionDate(completionDate);
         em.persist(completion);
+        return completion;
     }
 }

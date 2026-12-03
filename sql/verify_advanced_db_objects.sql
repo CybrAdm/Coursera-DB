@@ -20,10 +20,10 @@ FROM course
 ORDER BY course_id;
 
 -- 4. Execute the Stored Procedure and inspect updated enrollment
-CALL sp_update_enrollment_progress(3, 2, 75.00, NULL);
+CALL sp_update_enrollment_progress(1, 2, 75.00, NULL);
 SELECT learner_id, course_id, progress, status, grade
 FROM enrollment
-WHERE learner_id = 3 AND course_id = 2;
+WHERE learner_id = 1 AND course_id = 2;
 
 -- 5. Inspect Index definition and lookup query
 SELECT indexname, indexdef

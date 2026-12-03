@@ -12,13 +12,13 @@ import org.hibernate.annotations.OnDeleteAction;
 public class CoursePrerequisite implements Serializable {
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "prerequisite_course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course prerequisiteCourse;
@@ -31,10 +31,15 @@ public class CoursePrerequisite implements Serializable {
     public Course getPrerequisiteCourse() { return prerequisiteCourse; }
     public void setPrerequisiteCourse(Course prerequisiteCourse) { this.prerequisiteCourse = prerequisiteCourse; }
 
-    public static void insertCoursePrerequisite(EntityManager em, Course course, Course prerequisiteCourse) {
+    public static CoursePrerequisite insertCoursePrerequisite(EntityManager em, Course course, Course prerequisiteCourse) {
+        if (course == prerequisiteCourse || (course != null && prerequisiteCourse != null
+                && course.getCourseId() != null && course.getCourseId().equals(prerequisiteCourse.getCourseId()))) {
+            throw new IllegalArgumentException("A course cannot be a prerequisite of itself.");
+        }
         CoursePrerequisite prerequisite = new CoursePrerequisite();
         prerequisite.setCourse(course);
         prerequisite.setPrerequisiteCourse(prerequisiteCourse);
         em.persist(prerequisite);
+        return prerequisite;
     }
 }

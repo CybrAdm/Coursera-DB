@@ -14,7 +14,7 @@ public class Payment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "payment_id")
-    private int paymentId;
+    private Integer paymentId;
 
     @Column(name = "amount", nullable = false, precision = 8, scale = 2)
     @Check(constraints = "amount >= 0")
@@ -27,27 +27,26 @@ public class Payment {
     private LocalDate date;
 
     @Column(name = "status", nullable = false, length = 50)
+    @Check(constraints = "status IN ('Pending', 'Completed', 'Failed', 'Refunded')")
     private String status;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "coupon_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Coupon coupon;
 
     public Payment() {}
 
-    public int getPaymentId() { return paymentId; }
-    public void setPaymentId(int paymentId) { this.paymentId = paymentId; }
+    public Integer getPaymentId() { return paymentId; }
+    public void setPaymentId(Integer paymentId) { this.paymentId = paymentId; }
 
     public BigDecimal getAmount() { return amount; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
@@ -70,8 +69,8 @@ public class Payment {
     public Coupon getCoupon() { return coupon; }
     public void setCoupon(Coupon coupon) { this.coupon = coupon; }
 
-    public static void insertPayment(EntityManager em, BigDecimal amount, String method, LocalDate date,
-                                     String status, Learner learner, Course course, Coupon coupon) {
+    public static Payment insertPayment(EntityManager em, BigDecimal amount, String method, LocalDate date,
+                                        String status, Learner learner, Course course, Coupon coupon) {
         Payment payment = new Payment();
         payment.setAmount(amount);
         payment.setMethod(method);
@@ -81,5 +80,6 @@ public class Payment {
         payment.setCourse(course);
         payment.setCoupon(coupon);
         em.persist(payment);
+        return payment;
     }
 }

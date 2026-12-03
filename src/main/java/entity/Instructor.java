@@ -12,11 +12,11 @@ public class Instructor {
 
     @Id
     @Column(name = "user_id")
-    private int userId;
+    private Integer userId;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 
@@ -27,15 +27,15 @@ public class Instructor {
     @Check(constraints = "rating >= 0 AND rating <= 5")
     private BigDecimal rating;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "university_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private University university;
 
     public Instructor() {}
 
-    public int getUserId() { return userId; }
-    public void setUserId(int userId) { this.userId = userId; }
+    public Integer getUserId() { return userId; }
+    public void setUserId(Integer userId) { this.userId = userId; }
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }

@@ -9,7 +9,7 @@ public class University {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "university_id")
-    private int universityId;
+    private Integer universityId;
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
@@ -22,8 +22,8 @@ public class University {
 
     public University() {}
 
-    public int getUniversityId() { return universityId; }
-    public void setUniversityId(int universityId) { this.universityId = universityId; }
+    public Integer getUniversityId() { return universityId; }
+    public void setUniversityId(Integer universityId) { this.universityId = universityId; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }

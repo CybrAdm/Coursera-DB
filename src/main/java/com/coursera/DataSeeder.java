@@ -9,6 +9,9 @@ import java.time.LocalDate;
 public class DataSeeder {
 
     public static void seed(EntityManager em) {
+        if (!em.getTransaction().isActive()) {
+            throw new IllegalStateException("An active transaction is required to seed the database.");
+        }
         Long existingUsers = em.createQuery("SELECT COUNT(u) FROM User u", Long.class).getSingleResult();
         if (existingUsers > 0) {
             System.out.println("Database already seeded; skipping duplicate insertion.");
@@ -22,7 +25,7 @@ public class DataSeeder {
         User u4 = User.insertUser(em, "Shamia", "Magdy", "shamia_magdy@cis.asu.edu.eg");
 
         // 2. Universities (2 records)
-        University univ1 = University.insertUniversity(em, "Ain Shams University", "USA", "https://www.asu.edu.eg");
+        University univ1 = University.insertUniversity(em, "Ain Shams University", "Egypt", "https://www.asu.edu.eg");
         University univ2 = University.insertUniversity(em, "Massachusetts Institute of Technology", "USA", "https://www.mit.edu");
 
         // 3. Categories (3 records)

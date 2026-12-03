@@ -10,7 +10,7 @@ import org.hibernate.annotations.OnDeleteAction;
 public class Question implements Serializable {
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "quiz_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Quiz quiz;
@@ -39,12 +39,13 @@ public class Question implements Serializable {
     public String getCorrectAnswer() { return correctAnswer; }
     public void setCorrectAnswer(String correctAnswer) { this.correctAnswer = correctAnswer; }
 
-    public static void insertQuestion(EntityManager em, Quiz quiz, int questionNo, String text, String correctAnswer) {
+    public static Question insertQuestion(EntityManager em, Quiz quiz, int questionNo, String text, String correctAnswer) {
         Question question = new Question();
         question.setQuiz(quiz);
         question.setQuestionNo(questionNo);
         question.setText(text);
         question.setCorrectAnswer(correctAnswer);
         em.persist(question);
+        return question;
     }
 }

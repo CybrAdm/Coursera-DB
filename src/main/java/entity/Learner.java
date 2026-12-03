@@ -12,11 +12,11 @@ public class Learner {
 
     @Id
     @Column(name = "user_id")
-    private int userId;
+    private Integer userId;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 
@@ -33,8 +33,8 @@ public class Learner {
         return birthDate == null ? null : Period.between(birthDate, LocalDate.now()).getYears();
     }
 
-    public int getUserId() { return userId; }
-    public void setUserId(int userId) { this.userId = userId; }
+    public Integer getUserId() { return userId; }
+    public void setUserId(Integer userId) { this.userId = userId; }
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }

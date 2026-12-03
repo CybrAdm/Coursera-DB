@@ -1,0 +1,11 @@
+refactor(jpa,sql): improve entity mappings, insert methods, and SQL scripts
+
+- Change primary key fields and Review rating from primitive int to Integer
+- Set lazy fetching on all ManyToOne and OneToOne relationships
+- Mark all required foreign keys and MapsId relationships as non-optional
+- Remove ON DELETE CASCADE from Certificate and Payment foreign keys
+- Return the persisted entity instead of void in all insert* helper methods
+- Prevent self-referencing course prerequisites in CoursePrerequisite
+- Add check constraints for enrollment status/grade, payment status, quiz pass score, and attempt score
+- Fix Ain Shams University country to Egypt and enforce an active transaction in DataSeeder
+- Fix learner_id in the SQL verification script and use COALESCE for NULL aggregates in the SQL view

@@ -10,7 +10,7 @@ import org.hibernate.annotations.OnDeleteAction;
 public class LearnerPhone implements Serializable {
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
@@ -27,10 +27,11 @@ public class LearnerPhone implements Serializable {
     public String getPhone() { return phone; }
     public void setPhone(String phone) { this.phone = phone; }
 
-    public static void insertLearnerPhone(EntityManager em, Learner learner, String phone) {
+    public static LearnerPhone insertLearnerPhone(EntityManager em, Learner learner, String phone) {
         LearnerPhone learnerPhone = new LearnerPhone();
         learnerPhone.setLearner(learner);
         learnerPhone.setPhone(phone);
         em.persist(learnerPhone);
+        return learnerPhone;
     }
 }

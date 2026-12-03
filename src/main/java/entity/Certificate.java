@@ -2,8 +2,6 @@ package entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "certificate")
@@ -12,7 +10,7 @@ public class Certificate {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "certificate_id")
-    private int certificateId;
+    private Integer certificateId;
 
     @Column(name = "issue_date", nullable = false)
     private LocalDate issueDate;
@@ -20,20 +18,18 @@ public class Certificate {
     @Column(name = "verification_code", nullable = false, unique = true, length = 100)
     private String verificationCode;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     public Certificate() {}
 
-    public int getCertificateId() { return certificateId; }
-    public void setCertificateId(int certificateId) { this.certificateId = certificateId; }
+    public Integer getCertificateId() { return certificateId; }
+    public void setCertificateId(Integer certificateId) { this.certificateId = certificateId; }
 
     public LocalDate getIssueDate() { return issueDate; }
     public void setIssueDate(LocalDate issueDate) { this.issueDate = issueDate; }
@@ -47,13 +43,14 @@ public class Certificate {
     public Course getCourse() { return course; }
     public void setCourse(Course course) { this.course = course; }
 
-    public static void insertCertificate(EntityManager em, LocalDate issueDate, String verificationCode,
-                                         Learner learner, Course course) {
+    public static Certificate insertCertificate(EntityManager em, LocalDate issueDate, String verificationCode,
+                                                Learner learner, Course course) {
         Certificate certificate = new Certificate();
         certificate.setIssueDate(issueDate);
         certificate.setVerificationCode(verificationCode);
         certificate.setLearner(learner);
         certificate.setCourse(course);
         em.persist(certificate);
+        return certificate;
     }
 }

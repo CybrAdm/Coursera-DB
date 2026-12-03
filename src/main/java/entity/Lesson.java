@@ -11,7 +11,7 @@ import org.hibernate.annotations.OnDeleteAction;
 public class Lesson implements Serializable {
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
         @JoinColumn(name = "module_no", referencedColumnName = "module_no", nullable = false)

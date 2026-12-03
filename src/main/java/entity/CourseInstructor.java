@@ -10,13 +10,13 @@ import org.hibernate.annotations.OnDeleteAction;
 public class CourseInstructor implements Serializable {
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     @Id
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "instructor_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Instructor instructor;
@@ -35,11 +35,12 @@ public class CourseInstructor implements Serializable {
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
 
-    public static void insertCourseInstructor(EntityManager em, Course course, Instructor instructor, String role) {
+    public static CourseInstructor insertCourseInstructor(EntityManager em, Course course, Instructor instructor, String role) {
         CourseInstructor courseInstructor = new CourseInstructor();
         courseInstructor.setCourse(course);
         courseInstructor.setInstructor(instructor);
         courseInstructor.setRole(role);
         em.persist(courseInstructor);
+        return courseInstructor;
     }
 }

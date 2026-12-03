@@ -13,11 +13,11 @@ public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "review_id")
-    private int reviewId;
+    private Integer reviewId;
 
     @Column(name = "rating", nullable = false)
     @Check(constraints = "rating >= 1 AND rating <= 5")
-    private int rating;
+    private Integer rating;
 
     @Column(name = "comment", length = 500)
     private String comment;
@@ -25,23 +25,23 @@ public class Review {
     @Column(name = "date", nullable = false)
     private LocalDate date;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
     public Review() {}
 
-    public int getReviewId() { return reviewId; }
-    public void setReviewId(int reviewId) { this.reviewId = reviewId; }
+    public Integer getReviewId() { return reviewId; }
+    public void setReviewId(Integer reviewId) { this.reviewId = reviewId; }
 
-    public int getRating() { return rating; }
-    public void setRating(int rating) { this.rating = rating; }
+    public Integer getRating() { return rating; }
+    public void setRating(Integer rating) { this.rating = rating; }
 
     public String getComment() { return comment; }
     public void setComment(String comment) { this.comment = comment; }
@@ -55,8 +55,8 @@ public class Review {
     public Course getCourse() { return course; }
     public void setCourse(Course course) { this.course = course; }
 
-    public static void insertReview(EntityManager em, int rating, String comment, LocalDate date,
-                                    Learner learner, Course course) {
+    public static Review insertReview(EntityManager em, Integer rating, String comment, LocalDate date,
+                                      Learner learner, Course course) {
         Review review = new Review();
         review.setRating(rating);
         review.setComment(comment);
@@ -64,5 +64,6 @@ public class Review {
         review.setLearner(learner);
         review.setCourse(course);
         em.persist(review);
+        return review;
     }
 }

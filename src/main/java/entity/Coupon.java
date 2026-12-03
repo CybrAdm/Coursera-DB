@@ -12,7 +12,7 @@ public class Coupon {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "coupon_id")
-    private int couponId;
+    private Integer couponId;
 
     @Column(name = "code", nullable = false, unique = true, length = 50)
     private String code;
@@ -26,8 +26,8 @@ public class Coupon {
 
     public Coupon() {}
 
-    public int getCouponId() { return couponId; }
-    public void setCouponId(int couponId) { this.couponId = couponId; }
+    public Integer getCouponId() { return couponId; }
+    public void setCouponId(Integer couponId) { this.couponId = couponId; }
 
     public String getCode() { return code; }
     public void setCode(String code) { this.code = code; }
