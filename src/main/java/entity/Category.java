@@ -1,6 +1,8 @@
 package entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -21,7 +23,16 @@ public class Category {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Category parentCategory;
 
+    @OneToMany(mappedBy = "parentCategory")
+    private List<Category> subCategories = new ArrayList<>();
+
+    @OneToMany(mappedBy = "category")
+    private List<Course> courses = new ArrayList<>();
+
     public Category() {}
+
+    public List<Category> getSubCategories() { return subCategories; }
+    public List<Course> getCourses() { return courses; }
 
     public Integer getCategoryId() { return categoryId; }
     public void setCategoryId(Integer categoryId) { this.categoryId = categoryId; }
@@ -36,6 +47,7 @@ public class Category {
         Category category = new Category();
         category.setName(name);
         category.setParentCategory(parentCategory);
+        if (parentCategory != null) parentCategory.getSubCategories().add(category);
         em.persist(category);
         return category;
     }

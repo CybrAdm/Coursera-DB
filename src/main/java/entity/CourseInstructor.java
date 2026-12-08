@@ -1,21 +1,24 @@
 package entity;
 
 import jakarta.persistence.*;
-import java.io.Serializable;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
-@Table(name = "course_instructor")
-public class CourseInstructor implements Serializable {
+@Table(name = "course_instructor", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"course_id", "instructor_id"})
+})
+public class CourseInstructor {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
-    @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "instructor_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -25,6 +28,9 @@ public class CourseInstructor implements Serializable {
     private String role;
 
     public CourseInstructor() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
     public Course getCourse() { return course; }
     public void setCourse(Course course) { this.course = course; }
@@ -40,6 +46,8 @@ public class CourseInstructor implements Serializable {
         courseInstructor.setCourse(course);
         courseInstructor.setInstructor(instructor);
         courseInstructor.setRole(role);
+        if (course != null) course.getCourseInstructors().add(courseInstructor);
+        if (instructor != null) instructor.getCourseInstructors().add(courseInstructor);
         em.persist(courseInstructor);
         return courseInstructor;
     }

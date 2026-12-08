@@ -1,6 +1,8 @@
 package entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.io.Serializable;
 import org.hibernate.annotations.Check;
 import org.hibernate.annotations.OnDelete;
@@ -33,7 +35,12 @@ public class Lesson implements Serializable {
     @Check(constraints = "duration >= 0")
     private Integer duration;
 
+    @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<LessonCompletion> completions = new ArrayList<>();
+
     public Lesson() {}
+
+    public List<LessonCompletion> getCompletions() { return completions; }
 
     public Module getModule() { return module; }
     public void setModule(Module module) { this.module = module; }
@@ -58,6 +65,7 @@ public class Lesson implements Serializable {
         lesson.setTitle(title);
         lesson.setType(type);
         lesson.setDuration(duration);
+        if (module != null) module.getLessons().add(lesson);
         em.persist(lesson);
         return lesson;
     }

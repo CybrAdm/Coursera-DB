@@ -63,6 +63,8 @@ public class Review {
         review.setDate(date);
         review.setLearner(learner);
         review.setCourse(course);
+        if (learner != null) learner.getReviews().add(review);
+        if (course != null) course.getReviews().add(review);
         em.persist(review);
         return review;
     }

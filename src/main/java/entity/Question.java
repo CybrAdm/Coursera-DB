@@ -45,6 +45,7 @@ public class Question implements Serializable {
         question.setQuestionNo(questionNo);
         question.setText(text);
         question.setCorrectAnswer(correctAnswer);
+        if (quiz != null) quiz.getQuestions().add(question);
         em.persist(question);
         return question;
     }

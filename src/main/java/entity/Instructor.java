@@ -1,6 +1,8 @@
 package entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.math.BigDecimal;
 import org.hibernate.annotations.Check;
 import org.hibernate.annotations.OnDelete;
@@ -32,7 +34,12 @@ public class Instructor {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private University university;
 
+    @OneToMany(mappedBy = "instructor", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CourseInstructor> courseInstructors = new ArrayList<>();
+
     public Instructor() {}
+
+    public List<CourseInstructor> getCourseInstructors() { return courseInstructors; }
 
     public Integer getUserId() { return userId; }
     public void setUserId(Integer userId) { this.userId = userId; }
@@ -55,6 +62,8 @@ public class Instructor {
         instructor.setBio(bio);
         instructor.setRating(rating);
         instructor.setUniversity(university);
+        if (university != null) university.getInstructors().add(instructor);
+        if (user != null) user.setInstructor(instructor);
         em.persist(instructor);
         return instructor;
     }

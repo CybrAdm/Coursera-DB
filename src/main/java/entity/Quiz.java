@@ -1,6 +1,8 @@
 package entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.math.BigDecimal;
 import org.hibernate.annotations.Check;
 import org.hibernate.annotations.OnDelete;
@@ -30,7 +32,16 @@ public class Quiz {
     @Check(constraints = "pass_score >= 0 AND pass_score <= 100")
     private BigDecimal passScore;
 
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Question> questions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<QuizAttempt> attempts = new ArrayList<>();
+
     public Quiz() {}
+
+    public List<Question> getQuestions() { return questions; }
+    public List<QuizAttempt> getAttempts() { return attempts; }
 
     public Integer getQuizId() { return quizId; }
     public void setQuizId(Integer quizId) { this.quizId = quizId; }
@@ -49,6 +60,7 @@ public class Quiz {
         quiz.setModule(module);
         quiz.setTitle(title);
         quiz.setPassScore(passScore);
+        if (module != null) module.getQuizzes().add(quiz);
         em.persist(quiz);
         return quiz;
     }

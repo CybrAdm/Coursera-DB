@@ -1,6 +1,8 @@
 package entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.hibernate.annotations.Check;
@@ -24,7 +26,12 @@ public class Coupon {
     @Column(name = "expiry_date", nullable = false)
     private LocalDate expiryDate;
 
+    @OneToMany(mappedBy = "coupon")
+    private List<Payment> payments = new ArrayList<>();
+
     public Coupon() {}
+
+    public List<Payment> getPayments() { return payments; }
 
     public Integer getCouponId() { return couponId; }
     public void setCouponId(Integer couponId) { this.couponId = couponId; }

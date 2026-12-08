@@ -1,7 +1,6 @@
 package entity;
 
 import jakarta.persistence.*;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.hibernate.annotations.Check;
@@ -9,16 +8,20 @@ import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
-@Table(name = "enrollment")
-public class Enrollment implements Serializable {
+@Table(name = "enrollment", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"learner_id", "course_id"})
+})
+public class Enrollment {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
-    @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -40,6 +43,9 @@ public class Enrollment implements Serializable {
     private BigDecimal grade;
 
     public Enrollment() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
     public Learner getLearner() { return learner; }
     public void setLearner(Learner learner) { this.learner = learner; }
@@ -68,6 +74,8 @@ public class Enrollment implements Serializable {
         enrollment.setProgress(progress);
         enrollment.setStatus(status);
         enrollment.setGrade(grade);
+        if (learner != null) learner.getEnrollments().add(enrollment);
+        if (course != null) course.getEnrollments().add(enrollment);
         em.persist(enrollment);
         return enrollment;
     }

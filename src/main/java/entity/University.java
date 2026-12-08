@@ -1,6 +1,8 @@
 package entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "university")
@@ -20,7 +22,16 @@ public class University {
     @Column(name = "website", length = 150)
     private String website;
 
+    @OneToMany(mappedBy = "university", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Course> courses = new ArrayList<>();
+
+    @OneToMany(mappedBy = "university")
+    private List<Instructor> instructors = new ArrayList<>();
+
     public University() {}
+
+    public List<Course> getCourses() { return courses; }
+    public List<Instructor> getInstructors() { return instructors; }
 
     public Integer getUniversityId() { return universityId; }
     public void setUniversityId(Integer universityId) { this.universityId = universityId; }

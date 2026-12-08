@@ -1,6 +1,8 @@
 package entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.math.BigDecimal;
 import org.hibernate.annotations.Check;
 import org.hibernate.annotations.OnDelete;
@@ -38,7 +40,40 @@ public class Course {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Category category;
 
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Module> modules = new ArrayList<>();
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Enrollment> enrollments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Review> reviews = new ArrayList<>();
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Certificate> certificates = new ArrayList<>();
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Payment> payments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CourseInstructor> courseInstructors = new ArrayList<>();
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CoursePrerequisite> prerequisites = new ArrayList<>();
+
+    @OneToMany(mappedBy = "prerequisiteCourse", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CoursePrerequisite> requiredFor = new ArrayList<>();
+
     public Course() {}
+
+    public List<Module> getModules() { return modules; }
+    public List<Enrollment> getEnrollments() { return enrollments; }
+    public List<Review> getReviews() { return reviews; }
+    public List<Certificate> getCertificates() { return certificates; }
+    public List<Payment> getPayments() { return payments; }
+    public List<CourseInstructor> getCourseInstructors() { return courseInstructors; }
+    public List<CoursePrerequisite> getPrerequisites() { return prerequisites; }
+    public List<CoursePrerequisite> getRequiredFor() { return requiredFor; }
 
     public Integer getCourseId() { return courseId; }
     public void setCourseId(Integer courseId) { this.courseId = courseId; }
@@ -70,6 +105,8 @@ public class Course {
         course.setLanguage(language);
         course.setUniversity(university);
         course.setCategory(category);
+        if (university != null) university.getCourses().add(course);
+        if (category != null) category.getCourses().add(course);
         em.persist(course);
         return course;
     }

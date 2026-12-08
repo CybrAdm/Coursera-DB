@@ -31,6 +31,7 @@ public class LearnerPhone implements Serializable {
         LearnerPhone learnerPhone = new LearnerPhone();
         learnerPhone.setLearner(learner);
         learnerPhone.setPhone(phone);
+        if (learner != null) learner.getPhones().add(learnerPhone);
         em.persist(learnerPhone);
         return learnerPhone;
     }

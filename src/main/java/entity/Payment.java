@@ -79,6 +79,9 @@ public class Payment {
         payment.setLearner(learner);
         payment.setCourse(course);
         payment.setCoupon(coupon);
+        if (learner != null) learner.getPayments().add(payment);
+        if (course != null) course.getPayments().add(payment);
+        if (coupon != null) coupon.getPayments().add(payment);
         em.persist(payment);
         return payment;
     }

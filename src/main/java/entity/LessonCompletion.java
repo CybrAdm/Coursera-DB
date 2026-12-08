@@ -1,22 +1,25 @@
 package entity;
 
 import jakarta.persistence.*;
-import java.io.Serializable;
 import java.time.LocalDate;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
-@Table(name = "lesson_completion")
-public class LessonCompletion implements Serializable {
+@Table(name = "lesson_completion", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"learner_id", "course_id", "module_no", "lesson_no"})
+})
+public class LessonCompletion {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
-    @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
@@ -30,6 +33,9 @@ public class LessonCompletion implements Serializable {
     private LocalDate completionDate;
 
     public LessonCompletion() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
     public Learner getLearner() { return learner; }
     public void setLearner(Learner learner) { this.learner = learner; }
@@ -45,6 +51,8 @@ public class LessonCompletion implements Serializable {
         completion.setLearner(learner);
         completion.setLesson(lesson);
         completion.setCompletionDate(completionDate);
+        if (learner != null) learner.getLessonCompletions().add(completion);
+        if (lesson != null) lesson.getCompletions().add(completion);
         em.persist(completion);
         return completion;
     }

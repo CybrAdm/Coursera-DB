@@ -50,6 +50,8 @@ public class Certificate {
         certificate.setVerificationCode(verificationCode);
         certificate.setLearner(learner);
         certificate.setCourse(course);
+        if (learner != null) learner.getCertificates().add(certificate);
+        if (course != null) course.getCertificates().add(certificate);
         em.persist(certificate);
         return certificate;
     }
