@@ -9,12 +9,14 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "learner_phone")
 public class LearnerPhone implements Serializable {
 
+    // Composite key part 1: the learner who owns the phone
     @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
+    // Composite key part 2: the phone number itself
     @Id
     @Column(name = "phone", nullable = false, length = 20)
     private String phone;

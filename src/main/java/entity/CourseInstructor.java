@@ -10,20 +10,24 @@ import org.hibernate.annotations.OnDeleteAction;
 })
 public class CourseInstructor {
 
+    // Surrogate key; the (course_id, instructor_id) pair is kept unique
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Many-to-Many bridge: the course side (TEACHES)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
+    // Many-to-Many bridge: the instructor side (TEACHES)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "instructor_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Instructor instructor;
 
+    // Relationship attribute: the instructor's role in this course
     @Column(name = "role", length = 50)
     private String role;
 

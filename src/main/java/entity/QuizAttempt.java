@@ -13,20 +13,24 @@ import org.hibernate.annotations.OnDeleteAction;
 })
 public class QuizAttempt {
 
+    // Surrogate key; one attempt per learner per quiz
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Many-to-Many bridge: the learner side (ATTEMPTS)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
+    // Many-to-Many bridge: the quiz side (ATTEMPTS)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "quiz_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Quiz quiz;
 
+    // Relationship attributes: score and attempt date
     @Column(name = "score", nullable = false, precision = 5, scale = 2)
     @Check(constraints = "score >= 0 AND score <= 100")
     private BigDecimal score;

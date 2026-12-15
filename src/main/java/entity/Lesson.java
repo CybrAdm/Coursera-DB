@@ -12,6 +12,7 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "lesson")
 public class Lesson implements Serializable {
 
+    // Weak entity: owner Module (course_id + module_no) is part of the composite key (HAS_LESSON)
     @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
@@ -21,6 +22,7 @@ public class Lesson implements Serializable {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Module module;
 
+    // Partial key: lesson number inside its module
     @Id
     @Column(name = "lesson_no", nullable = false)
     private int lessonNo;
@@ -35,6 +37,7 @@ public class Lesson implements Serializable {
     @Check(constraints = "duration >= 0")
     private Integer duration;
 
+    // One Lesson can be completed by Many Learners (COMPLETES)
     @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LessonCompletion> completions = new ArrayList<>();
 

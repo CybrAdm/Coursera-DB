@@ -26,6 +26,7 @@ public class Coupon {
     @Column(name = "expiry_date", nullable = false)
     private LocalDate expiryDate;
 
+    // One Coupon can be used in Many Payments (APPLIED_TO)
     @OneToMany(mappedBy = "coupon")
     private List<Payment> payments = new ArrayList<>();
 

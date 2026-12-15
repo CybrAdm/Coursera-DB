@@ -64,7 +64,7 @@ LEFT JOIN (
     GROUP BY course_id
 ) p_stats ON p_stats.course_id = c.course_id;
 
--- 3. PL/pgSQL FUNCTION: Calculates the final course price after applying a valid coupon code
+-- 3. FUNCTION: Calculates the final course price after applying a valid coupon code
 CREATE OR REPLACE FUNCTION fn_calculate_discounted_price(
     p_course_id INT,
     p_coupon_code VARCHAR DEFAULT NULL
@@ -99,7 +99,7 @@ BEGIN
 END;
 $$;
 
--- 4. PL/pgSQL STORED PROCEDURE: Updates a learner's enrollment progress and completion status
+-- 4. STORED PROCEDURE: Updates a learner's enrollment progress and completion status
 CREATE OR REPLACE PROCEDURE sp_update_enrollment_progress(
     p_learner_id INT,
     p_course_id INT,
@@ -134,6 +134,6 @@ BEGIN
 END;
 $$;
 
--- 5. INDEXING STRATEGY: Composite index to optimize enrollment lookup queries by course and status
+-- 5. INDEXING: Composite index to optimize enrollment lookup queries by course and status
 CREATE INDEX IF NOT EXISTS idx_enrollment_course_status
 ON enrollment (course_id, status);

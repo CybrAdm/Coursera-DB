@@ -1,5 +1,5 @@
 -- ============================================================================
--- Verification / Execution Queries for pgAdmin Screenshots
+-- Verification / Execution Queries for Screenshots
 -- ============================================================================
 
 -- 1. Query the View
@@ -9,7 +9,7 @@ SELECT * FROM v_course_catalog_details ORDER BY course_id;
 REFRESH MATERIALIZED VIEW mv_course_performance_summary;
 SELECT * FROM mv_course_performance_summary ORDER BY course_id;
 
--- 3. Execute the PL/pgSQL Function
+-- 3. Execute the Function
 SELECT
     course_id,
     title,

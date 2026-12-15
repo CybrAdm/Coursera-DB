@@ -11,12 +11,14 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "module")
 public class Module implements Serializable {
 
+    // Weak entity: owner Course is part of the composite key (HAS_MODULE)
     @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
+    // Partial key: module number inside its course
     @Id
     @Column(name = "module_no", nullable = false)
     private int moduleNo;
@@ -24,9 +26,11 @@ public class Module implements Serializable {
     @Column(name = "title", nullable = false, length = 150)
     private String title;
 
+    // One Module has Many Lessons (HAS_LESSON)
     @OneToMany(mappedBy = "module", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Lesson> lessons = new ArrayList<>();
 
+    // One Module has Many Quizzes (HAS_QUIZ)
     @OneToMany(mappedBy = "module", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Quiz> quizzes = new ArrayList<>();
 

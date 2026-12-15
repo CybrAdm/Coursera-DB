@@ -12,10 +12,12 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "instructor")
 public class Instructor {
 
+    // Primary key is the same as the User's id (shared primary key)
     @Id
     @Column(name = "user_id")
     private Integer userId;
 
+    // Each Instructor IS-A User; @MapsId copies the user's id
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId
     @JoinColumn(name = "user_id", nullable = false)
@@ -29,11 +31,13 @@ public class Instructor {
     @Check(constraints = "rating >= 0 AND rating <= 5")
     private BigDecimal rating;
 
+    // Many Instructors work at One University (WORKS_AT)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "university_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private University university;
 
+    // Many-to-Many with Course through course_instructor (TEACHES)
     @OneToMany(mappedBy = "instructor", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CourseInstructor> courseInstructors = new ArrayList<>();
 

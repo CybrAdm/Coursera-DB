@@ -11,15 +11,18 @@ import org.hibernate.annotations.OnDeleteAction;
 })
 public class LessonCompletion {
 
+    // Surrogate key; a learner completes the same lesson only once
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Many-to-Many bridge: the learner side (COMPLETES)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
+    // Many-to-Many bridge: the lesson side
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
@@ -29,6 +32,7 @@ public class LessonCompletion {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Lesson lesson;
 
+    // Relationship attribute: when the lesson was completed
     @Column(name = "completion_date", nullable = false)
     private LocalDate completionDate;
 

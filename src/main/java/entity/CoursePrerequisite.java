@@ -12,15 +12,18 @@ import org.hibernate.annotations.OnDeleteAction;
 @Check(constraints = "course_id <> prerequisite_course_id")
 public class CoursePrerequisite {
 
+    // Surrogate key; a course cannot be its own prerequisite (see @Check)
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // The course that has the requirement (PREREQUISITE_OF)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Course course;
 
+    // The course that must be taken first (recursive relationship on Course)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "prerequisite_course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)

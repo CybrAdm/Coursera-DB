@@ -1,6 +1,5 @@
 -- ============================================================================
--- Coursera DBMS Project - Phase 2: Advanced Database Objects & Optimization
--- PostgreSQL SQL Script (View, Materialized View, Function, Procedure, Index)
+-- V2: Advanced database objects (View, Materialized View, Function, Procedure, Index)
 -- ============================================================================
 
 -- 1. VIEW: Simplifies complex joins across courses, universities, categories, and instructors

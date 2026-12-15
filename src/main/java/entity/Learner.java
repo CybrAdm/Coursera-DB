@@ -12,10 +12,12 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "learner")
 public class Learner {
 
+    // Primary key is the same as the User's id (shared primary key)
     @Id
     @Column(name = "user_id")
     private Integer userId;
 
+    // Each Learner IS-A User; @MapsId copies the user's id
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId
     @JoinColumn(name = "user_id", nullable = false)
@@ -28,24 +30,31 @@ public class Learner {
     @Column(name = "birth_date")
     private LocalDate birthDate;
 
+    // Multivalued attribute: one Learner can have many phone numbers
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LearnerPhone> phones = new ArrayList<>();
 
+    // One Learner has Many Enrollments (ENROLLS_IN)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Enrollment> enrollments = new ArrayList<>();
 
+    // One Learner writes Many Reviews (WRITES)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
+    // One Learner earns Many Certificates (EARNS)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Certificate> certificates = new ArrayList<>();
 
+    // One Learner makes Many Payments (MAKES)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Payment> payments = new ArrayList<>();
 
+    // One Learner completes Many Lessons (COMPLETES)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LessonCompletion> lessonCompletions = new ArrayList<>();
 
+    // One Learner attempts Many Quizzes (ATTEMPTS)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<QuizAttempt> quizAttempts = new ArrayList<>();
 
@@ -58,11 +67,6 @@ public class Learner {
     public List<Payment> getPayments() { return payments; }
     public List<LessonCompletion> getLessonCompletions() { return lessonCompletions; }
     public List<QuizAttempt> getQuizAttempts() { return quizAttempts; }
-
-    @Transient
-    public Integer getAge() {
-        return birthDate == null ? null : Period.between(birthDate, LocalDate.now()).getYears();
-    }
 
     public Integer getUserId() { return userId; }
     public void setUserId(Integer userId) { this.userId = userId; }

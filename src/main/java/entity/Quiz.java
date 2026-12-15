@@ -17,6 +17,7 @@ public class Quiz {
     @Column(name = "quiz_id")
     private Integer quizId;
 
+    // Many Quizzes belong to One Module (HAS_QUIZ)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
@@ -32,9 +33,11 @@ public class Quiz {
     @Check(constraints = "pass_score >= 0 AND pass_score <= 100")
     private BigDecimal passScore;
 
+    // One Quiz has Many Questions (HAS_QUESTION) - Question is a weak entity
     @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Question> questions = new ArrayList<>();
 
+    // One Quiz has Many Attempts by learners (ATTEMPTS)
     @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<QuizAttempt> attempts = new ArrayList<>();
 

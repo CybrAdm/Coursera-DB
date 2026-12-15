@@ -30,37 +30,47 @@ public class Course {
     @Column(name = "language", length = 50)
     private String language;
 
+    // Many Courses are offered by One University (OFFERS)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "university_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private University university;
 
+    // Many Courses belong to One Category (CONTAINS)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Category category;
 
+    // One Course has Many Modules (HAS_MODULE) - Module is a weak entity
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Module> modules = new ArrayList<>();
 
+    // One Course has Many Enrollments (ENROLLS_IN)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Enrollment> enrollments = new ArrayList<>();
 
+    // One Course receives Many Reviews (REVIEW_OF)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
+    // One Course issues Many Certificates (CERTIFIES)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Certificate> certificates = new ArrayList<>();
 
+    // One Course has Many Payments (PAYS_FOR)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Payment> payments = new ArrayList<>();
 
+    // Many-to-Many with Instructor through course_instructor (TEACHES)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CourseInstructor> courseInstructors = new ArrayList<>();
 
+    // Courses this course requires (PREREQUISITE_OF)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CoursePrerequisite> prerequisites = new ArrayList<>();
 
+    // Courses that require this course (reverse side of PREREQUISITE_OF)
     @OneToMany(mappedBy = "prerequisiteCourse", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CoursePrerequisite> requiredFor = new ArrayList<>();
 
