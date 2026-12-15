@@ -22,7 +22,7 @@ public class LessonCompletion {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
-    // Many-to-Many bridge: the lesson side, uses Lesson's 3-column key
+    // Many-to-Many bridge: the lesson side
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),

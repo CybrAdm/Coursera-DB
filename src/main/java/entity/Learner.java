@@ -68,12 +68,6 @@ public class Learner {
     public List<LessonCompletion> getLessonCompletions() { return lessonCompletions; }
     public List<QuizAttempt> getQuizAttempts() { return quizAttempts; }
 
-    // Derived attribute: age is calculated from birth_date, not stored
-    @Transient
-    public Integer getAge() {
-        return birthDate == null ? null : Period.between(birthDate, LocalDate.now()).getYears();
-    }
-
     public Integer getUserId() { return userId; }
     public void setUserId(Integer userId) { this.userId = userId; }
 

@@ -17,7 +17,7 @@ public class Quiz {
     @Column(name = "quiz_id")
     private Integer quizId;
 
-    // Many Quizzes belong to One Module (HAS_QUIZ), using Module's 2-column key
+    // Many Quizzes belong to One Module (HAS_QUIZ)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(name = "course_id", referencedColumnName = "course_id", nullable = false),
