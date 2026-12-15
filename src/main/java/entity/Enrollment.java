@@ -13,15 +13,18 @@ import org.hibernate.annotations.OnDeleteAction;
 })
 public class Enrollment {
 
+    // Surrogate key; one learner can enroll in the same course only once
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Many-to-Many bridge: the learner side (ENROLLS_IN)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
+    // Many-to-Many bridge: the course side (ENROLLS_IN)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -30,6 +33,7 @@ public class Enrollment {
     @Column(name = "enroll_date", nullable = false)
     private LocalDate enrollDate;
 
+    // Relationship attributes: progress, status and grade
     @Column(name = "progress", precision = 5, scale = 2)
     @Check(constraints = "progress >= 0 AND progress <= 100")
     private BigDecimal progress;

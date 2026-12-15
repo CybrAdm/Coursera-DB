@@ -15,13 +15,16 @@ public class Certificate {
     @Column(name = "issue_date", nullable = false)
     private LocalDate issueDate;
 
+    // Unique code used to verify the certificate
     @Column(name = "verification_code", nullable = false, unique = true, length = 100)
     private String verificationCode;
 
+    // Many Certificates belong to One Learner (EARNS)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     private Learner learner;
 
+    // Many Certificates are issued for One Course (EARNS)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;

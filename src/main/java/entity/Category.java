@@ -18,6 +18,7 @@ public class Category {
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
+    // Self-referencing relationship (SUBCATEGORY_OF)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_category_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
@@ -26,6 +27,7 @@ public class Category {
     @OneToMany(mappedBy = "parentCategory")
     private List<Category> subCategories = new ArrayList<>();
 
+    // One Category contains Many Courses (CONTAINS)
     @OneToMany(mappedBy = "category")
     private List<Course> courses = new ArrayList<>();
 

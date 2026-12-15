@@ -22,9 +22,11 @@ public class University {
     @Column(name = "website", length = 150)
     private String website;
 
+    // One University offers Many Courses (OFFERS)
     @OneToMany(mappedBy = "university", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Course> courses = new ArrayList<>();
 
+    // One University has Many Instructors (WORKS_AT)
     @OneToMany(mappedBy = "university")
     private List<Instructor> instructors = new ArrayList<>();
 

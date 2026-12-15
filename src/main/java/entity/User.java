@@ -2,6 +2,7 @@ package entity;
 
 import jakarta.persistence.*;
 
+// "user" is a reserved word in PostgreSQL, so the table name is quoted
 @Entity
 @Table(name = "\"user\"")
 public class User {
@@ -20,9 +21,11 @@ public class User {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
+    // One User can be One Learner (ISA specialization)
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Learner learner;
 
+    // One User can be One Instructor (ISA specialization)
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Instructor instructor;
 
