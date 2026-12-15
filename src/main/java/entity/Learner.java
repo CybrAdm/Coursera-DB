@@ -38,7 +38,7 @@ public class Learner {
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Enrollment> enrollments = new ArrayList<>();
 
-    // One Learner writes Many Reviews (REVIEWS)
+    // One Learner writes Many Reviews (WRITES)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
@@ -46,7 +46,7 @@ public class Learner {
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Certificate> certificates = new ArrayList<>();
 
-    // One Learner makes Many Payments (PAYS_FOR)
+    // One Learner makes Many Payments (MAKES)
     @OneToMany(mappedBy = "learner", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Payment> payments = new ArrayList<>();
 

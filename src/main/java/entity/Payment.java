@@ -30,7 +30,7 @@ public class Payment {
     @Check(constraints = "status IN ('Pending', 'Completed', 'Failed', 'Refunded')")
     private String status;
 
-    // Many Payments are made by One Learner (PAYS_FOR)
+    // Many Payments are made by One Learner (MAKES)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     private Learner learner;
@@ -40,7 +40,7 @@ public class Payment {
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
-    // Optional: a Payment may use One Coupon (APPLIES_TO); set to NULL if the coupon is deleted
+    // Optional: a Payment may use One Coupon (APPLIED_TO); set to NULL if the coupon is deleted
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "coupon_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)

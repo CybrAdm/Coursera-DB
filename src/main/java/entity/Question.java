@@ -9,7 +9,7 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "question")
 public class Question implements Serializable {
 
-    // Weak entity: owner Quiz is part of the composite key
+    // Weak entity: owner Quiz is part of the composite key (HAS_QUESTION)
     @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "quiz_id", nullable = false)

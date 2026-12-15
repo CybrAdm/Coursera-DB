@@ -11,7 +11,7 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "module")
 public class Module implements Serializable {
 
-    // Weak entity: owner Course is part of the composite key (HAS)
+    // Weak entity: owner Course is part of the composite key (HAS_MODULE)
     @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
@@ -26,7 +26,7 @@ public class Module implements Serializable {
     @Column(name = "title", nullable = false, length = 150)
     private String title;
 
-    // One Module has Many Lessons (CONTAINS_LESSON)
+    // One Module has Many Lessons (HAS_LESSON)
     @OneToMany(mappedBy = "module", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Lesson> lessons = new ArrayList<>();
 

@@ -42,7 +42,7 @@ public class Course {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Category category;
 
-    // One Course has Many Modules (HAS) - Module is a weak entity
+    // One Course has Many Modules (HAS_MODULE) - Module is a weak entity
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Module> modules = new ArrayList<>();
 
@@ -50,11 +50,11 @@ public class Course {
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Enrollment> enrollments = new ArrayList<>();
 
-    // One Course receives Many Reviews (REVIEWS)
+    // One Course receives Many Reviews (REVIEW_OF)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
-    // One Course issues Many Certificates (EARNS)
+    // One Course issues Many Certificates (CERTIFIES)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Certificate> certificates = new ArrayList<>();
 
@@ -66,11 +66,11 @@ public class Course {
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CourseInstructor> courseInstructors = new ArrayList<>();
 
-    // Courses this course requires (REQUIRES)
+    // Courses this course requires (PREREQUISITE_OF)
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CoursePrerequisite> prerequisites = new ArrayList<>();
 
-    // Courses that require this course (reverse side of REQUIRES)
+    // Courses that require this course (reverse side of PREREQUISITE_OF)
     @OneToMany(mappedBy = "prerequisiteCourse", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CoursePrerequisite> requiredFor = new ArrayList<>();
 

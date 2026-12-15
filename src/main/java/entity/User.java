@@ -21,11 +21,11 @@ public class User {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
-    // One User can be One Learner (ISA specialization)
+    // One User can be One Learner (overlapping ISA specialization)
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Learner learner;
 
-    // One User can be One Instructor (ISA specialization)
+    // One User can be One Instructor (overlapping ISA specialization)
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Instructor instructor;
 

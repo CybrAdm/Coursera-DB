@@ -33,7 +33,7 @@ public class Quiz {
     @Check(constraints = "pass_score >= 0 AND pass_score <= 100")
     private BigDecimal passScore;
 
-    // One Quiz has Many Questions (weak entity)
+    // One Quiz has Many Questions (HAS_QUESTION) - Question is a weak entity
     @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Question> questions = new ArrayList<>();
 

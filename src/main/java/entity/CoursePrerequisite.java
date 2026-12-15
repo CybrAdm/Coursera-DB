@@ -17,7 +17,7 @@ public class CoursePrerequisite {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // The course that has the requirement (REQUIRES)
+    // The course that has the requirement (PREREQUISITE_OF)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)

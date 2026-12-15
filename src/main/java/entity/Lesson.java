@@ -12,7 +12,7 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "lesson")
 public class Lesson implements Serializable {
 
-    // Weak entity: owner Module (course_id + module_no) is part of the composite key
+    // Weak entity: owner Module (course_id + module_no) is part of the composite key (HAS_LESSON)
     @Id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({

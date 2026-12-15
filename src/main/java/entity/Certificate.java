@@ -24,7 +24,7 @@ public class Certificate {
     @JoinColumn(name = "learner_id", nullable = false)
     private Learner learner;
 
-    // Many Certificates are issued for One Course (EARNS)
+    // Many Certificates are issued for One Course (CERTIFIES)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;

@@ -25,13 +25,13 @@ public class Review {
     @Column(name = "date", nullable = false)
     private LocalDate date;
 
-    // Many Reviews are written by One Learner (REVIEWS)
+    // Many Reviews are written by One Learner (WRITES)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "learner_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Learner learner;
 
-    // Many Reviews are about One Course (REVIEWS)
+    // Many Reviews are about One Course (REVIEW_OF)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
